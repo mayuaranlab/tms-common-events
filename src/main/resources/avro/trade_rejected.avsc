@@ -1,0 +1,61 @@
+{
+  "type": "record",
+  "name": "TradeRejected",
+  "namespace": "com.tms.common.events.trade",
+  "doc": "Event published when a trade fails validation",
+  "fields": [
+    {
+      "name": "metadata",
+      "type": "com.tms.common.events.EventMetadata"
+    },
+    {
+      "name": "externalTradeId",
+      "type": "string",
+      "doc": "OMS trade reference"
+    },
+    {
+      "name": "orderId",
+      "type": ["null", "string"],
+      "default": null,
+      "doc": "Parent order reference"
+    },
+    {
+      "name": "rejectionReason",
+      "type": "string",
+      "doc": "Reason for rejection"
+    },
+    {
+      "name": "rejectionCode",
+      "type": "string",
+      "doc": "Error code"
+    },
+    {
+      "name": "validationErrors",
+      "type": {
+        "type": "array",
+        "items": {
+          "type": "record",
+          "name": "ValidationError",
+          "fields": [
+            {"name": "field", "type": "string"},
+            {"name": "message", "type": "string"},
+            {"name": "code", "type": "string"}
+          ]
+        }
+      }
+    },
+    {
+      "name": "rawPayload",
+      "type": ["null", "string"],
+      "default": null,
+      "doc": "Original raw payload for debugging"
+    },
+    {
+      "name": "rejectedAt",
+      "type": {
+        "type": "long",
+        "logicalType": "timestamp-millis"
+      }
+    }
+  ]
+}

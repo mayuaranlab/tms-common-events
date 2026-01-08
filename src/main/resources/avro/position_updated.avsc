@@ -1,0 +1,112 @@
+{
+  "type": "record",
+  "name": "PositionUpdated",
+  "namespace": "com.tms.common.events.position",
+  "doc": "Event published when a position is updated",
+  "fields": [
+    {
+      "name": "metadata",
+      "type": "com.tms.common.events.EventMetadata"
+    },
+    {
+      "name": "positionId",
+      "type": "string",
+      "doc": "Position identifier"
+    },
+    {
+      "name": "accountId",
+      "type": "string"
+    },
+    {
+      "name": "accountCode",
+      "type": "string"
+    },
+    {
+      "name": "instrumentId",
+      "type": "string"
+    },
+    {
+      "name": "symbol",
+      "type": "string"
+    },
+    {
+      "name": "previousQuantity",
+      "type": {
+        "type": "bytes",
+        "logicalType": "decimal",
+        "precision": 18,
+        "scale": 8
+      }
+    },
+    {
+      "name": "newQuantity",
+      "type": {
+        "type": "bytes",
+        "logicalType": "decimal",
+        "precision": 18,
+        "scale": 8
+      }
+    },
+    {
+      "name": "quantityChange",
+      "type": {
+        "type": "bytes",
+        "logicalType": "decimal",
+        "precision": 18,
+        "scale": 8
+      }
+    },
+    {
+      "name": "avgCost",
+      "type": {
+        "type": "bytes",
+        "logicalType": "decimal",
+        "precision": 18,
+        "scale": 8
+      }
+    },
+    {
+      "name": "costBasis",
+      "type": {
+        "type": "bytes",
+        "logicalType": "decimal",
+        "precision": 18,
+        "scale": 4
+      }
+    },
+    {
+      "name": "realizedPnl",
+      "type": ["null", {
+        "type": "bytes",
+        "logicalType": "decimal",
+        "precision": 18,
+        "scale": 4
+      }],
+      "default": null
+    },
+    {
+      "name": "currency",
+      "type": "string"
+    },
+    {
+      "name": "triggeringTradeId",
+      "type": "string",
+      "doc": "Trade that caused this position update"
+    },
+    {
+      "name": "asOfDate",
+      "type": {
+        "type": "int",
+        "logicalType": "date"
+      }
+    },
+    {
+      "name": "updateType",
+      "type": {
+        "type": "enum",
+        "name": "PositionUpdateType",
+        "symbols": ["TRADE", "CORPORATE_ACTION", "ADJUSTMENT", "SETTLEMENT"]
+      }
+    }
+  ]
+}

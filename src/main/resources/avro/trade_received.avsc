@@ -1,0 +1,96 @@
+{
+  "type": "record",
+  "name": "TradeReceived",
+  "namespace": "com.tms.common.events.trade",
+  "doc": "Event published when a trade is received from OMS",
+  "fields": [
+    {
+      "name": "metadata",
+      "type": "com.tms.common.events.EventMetadata"
+    },
+    {
+      "name": "externalTradeId",
+      "type": "string",
+      "doc": "OMS trade reference"
+    },
+    {
+      "name": "orderId",
+      "type": "string",
+      "doc": "Parent order reference"
+    },
+    {
+      "name": "accountCode",
+      "type": "string",
+      "doc": "Account identifier from OMS"
+    },
+    {
+      "name": "symbol",
+      "type": "string",
+      "doc": "Instrument symbol"
+    },
+    {
+      "name": "counterpartyCode",
+      "type": "string",
+      "doc": "Counterparty identifier"
+    },
+    {
+      "name": "tradeType",
+      "type": {
+        "type": "enum",
+        "name": "TradeType",
+        "symbols": ["NEW", "AMEND", "CANCEL"]
+      }
+    },
+    {
+      "name": "side",
+      "type": {
+        "type": "enum",
+        "name": "Side",
+        "symbols": ["BUY", "SELL"]
+      }
+    },
+    {
+      "name": "quantity",
+      "type": {
+        "type": "bytes",
+        "logicalType": "decimal",
+        "precision": 18,
+        "scale": 8
+      }
+    },
+    {
+      "name": "price",
+      "type": {
+        "type": "bytes",
+        "logicalType": "decimal",
+        "precision": 18,
+        "scale": 8
+      }
+    },
+    {
+      "name": "currency",
+      "type": "string",
+      "doc": "ISO 4217 currency code"
+    },
+    {
+      "name": "tradeDate",
+      "type": {
+        "type": "int",
+        "logicalType": "date"
+      }
+    },
+    {
+      "name": "settlementDate",
+      "type": {
+        "type": "int",
+        "logicalType": "date"
+      }
+    },
+    {
+      "name": "rawPayload",
+      "type": ["null", "string"],
+      "default": null,
+      "doc": "Original raw payload from OMS for audit"
+    }
+  ]
+}
