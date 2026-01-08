@@ -5,8 +5,29 @@
   "doc": "Event published when a trade is received from OMS",
   "fields": [
     {
-      "name": "metadata",
-      "type": "com.tms.common.events.EventMetadata"
+      "name": "eventId",
+      "type": "string",
+      "doc": "Unique event identifier (UUID)"
+    },
+    {
+      "name": "eventType",
+      "type": "string",
+      "doc": "Type of event"
+    },
+    {
+      "name": "eventTime",
+      "type": "long",
+      "doc": "Event timestamp in UTC milliseconds"
+    },
+    {
+      "name": "correlationId",
+      "type": "string",
+      "doc": "Correlation ID for distributed tracing"
+    },
+    {
+      "name": "source",
+      "type": "string",
+      "doc": "Service that produced this event"
     },
     {
       "name": "externalTradeId",
@@ -35,37 +56,21 @@
     },
     {
       "name": "tradeType",
-      "type": {
-        "type": "enum",
-        "name": "TradeType",
-        "symbols": ["NEW", "AMEND", "CANCEL"]
-      }
+      "type": "string",
+      "doc": "NEW, AMEND, or CANCEL"
     },
     {
       "name": "side",
-      "type": {
-        "type": "enum",
-        "name": "Side",
-        "symbols": ["BUY", "SELL"]
-      }
+      "type": "string",
+      "doc": "BUY or SELL"
     },
     {
       "name": "quantity",
-      "type": {
-        "type": "bytes",
-        "logicalType": "decimal",
-        "precision": 18,
-        "scale": 8
-      }
+      "type": "double"
     },
     {
       "name": "price",
-      "type": {
-        "type": "bytes",
-        "logicalType": "decimal",
-        "precision": 18,
-        "scale": 8
-      }
+      "type": "double"
     },
     {
       "name": "currency",
@@ -74,17 +79,13 @@
     },
     {
       "name": "tradeDate",
-      "type": {
-        "type": "int",
-        "logicalType": "date"
-      }
+      "type": "string",
+      "doc": "Trade date (YYYY-MM-DD)"
     },
     {
       "name": "settlementDate",
-      "type": {
-        "type": "int",
-        "logicalType": "date"
-      }
+      "type": "string",
+      "doc": "Settlement date (YYYY-MM-DD)"
     },
     {
       "name": "rawPayload",

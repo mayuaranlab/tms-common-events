@@ -4,109 +4,30 @@
   "namespace": "com.tms.common.events.settlement",
   "doc": "Event published when a settlement instruction is created",
   "fields": [
-    {
-      "name": "metadata",
-      "type": "com.tms.common.events.EventMetadata"
-    },
-    {
-      "name": "settlementId",
-      "type": "string",
-      "doc": "Settlement instruction identifier"
-    },
-    {
-      "name": "tradeId",
-      "type": "string",
-      "doc": "Related trade identifier"
-    },
-    {
-      "name": "externalTradeId",
-      "type": "string"
-    },
-    {
-      "name": "accountId",
-      "type": "string"
-    },
-    {
-      "name": "accountCode",
-      "type": "string"
-    },
-    {
-      "name": "counterpartyId",
-      "type": "string"
-    },
-    {
-      "name": "counterpartyCode",
-      "type": "string"
-    },
-    {
-      "name": "instrumentId",
-      "type": "string"
-    },
-    {
-      "name": "symbol",
-      "type": "string"
-    },
-    {
-      "name": "side",
-      "type": "com.tms.common.events.trade.Side"
-    },
-    {
-      "name": "quantity",
-      "type": {
-        "type": "bytes",
-        "logicalType": "decimal",
-        "precision": 18,
-        "scale": 8
-      }
-    },
-    {
-      "name": "settlementAmount",
-      "type": {
-        "type": "bytes",
-        "logicalType": "decimal",
-        "precision": 18,
-        "scale": 4
-      }
-    },
-    {
-      "name": "currency",
-      "type": "string"
-    },
-    {
-      "name": "tradeDate",
-      "type": {
-        "type": "int",
-        "logicalType": "date"
-      }
-    },
-    {
-      "name": "settlementDate",
-      "type": {
-        "type": "int",
-        "logicalType": "date"
-      }
-    },
-    {
-      "name": "status",
-      "type": {
-        "type": "enum",
-        "name": "SettlementStatus",
-        "symbols": ["PENDING", "INSTRUCTED", "MATCHED", "SETTLED", "FAILED", "CANCELLED"]
-      }
-    },
-    {
-      "name": "settlementInstructions",
-      "type": {
-        "type": "record",
-        "name": "SettlementInstructions",
-        "fields": [
-          {"name": "depository", "type": ["null", "string"], "default": null},
-          {"name": "accountNumber", "type": ["null", "string"], "default": null},
-          {"name": "bic", "type": ["null", "string"], "default": null},
-          {"name": "iban", "type": ["null", "string"], "default": null},
-          {"name": "additionalInfo", "type": {"type": "map", "values": "string"}, "default": {}}
-        ]
-      }
-    }
+    {"name": "eventId", "type": "string"},
+    {"name": "eventType", "type": "string"},
+    {"name": "eventTime", "type": "long"},
+    {"name": "correlationId", "type": "string"},
+    {"name": "source", "type": "string"},
+    {"name": "settlementId", "type": "string"},
+    {"name": "tradeId", "type": "string"},
+    {"name": "externalTradeId", "type": "string"},
+    {"name": "accountId", "type": "string"},
+    {"name": "accountCode", "type": "string"},
+    {"name": "counterpartyId", "type": "string"},
+    {"name": "counterpartyCode", "type": "string"},
+    {"name": "instrumentId", "type": "string"},
+    {"name": "symbol", "type": "string"},
+    {"name": "side", "type": "string"},
+    {"name": "quantity", "type": "double"},
+    {"name": "settlementAmount", "type": "double"},
+    {"name": "currency", "type": "string"},
+    {"name": "tradeDate", "type": "string"},
+    {"name": "settlementDate", "type": "string"},
+    {"name": "status", "type": "string"},
+    {"name": "depository", "type": ["null", "string"], "default": null},
+    {"name": "settlementAccountNumber", "type": ["null", "string"], "default": null},
+    {"name": "settlementBic", "type": ["null", "string"], "default": null},
+    {"name": "settlementIban", "type": ["null", "string"], "default": null}
   ]
 }

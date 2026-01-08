@@ -4,151 +4,40 @@
   "namespace": "com.tms.common.events.trade",
   "doc": "Event published when a trade is enriched with reference data",
   "fields": [
-    {
-      "name": "metadata",
-      "type": "com.tms.common.events.EventMetadata"
-    },
-    {
-      "name": "tradeId",
-      "type": "string",
-      "doc": "Internal trade identifier"
-    },
-    {
-      "name": "externalTradeId",
-      "type": "string",
-      "doc": "OMS trade reference"
-    },
-    {
-      "name": "orderId",
-      "type": "string",
-      "doc": "Parent order reference"
-    },
-    {
-      "name": "account",
-      "type": {
-        "type": "record",
-        "name": "AccountInfo",
-        "fields": [
-          {"name": "accountId", "type": "string"},
-          {"name": "accountCode", "type": "string"},
-          {"name": "accountName", "type": "string"},
-          {"name": "accountType", "type": "string"},
-          {"name": "currency", "type": "string"}
-        ]
-      }
-    },
-    {
-      "name": "instrument",
-      "type": {
-        "type": "record",
-        "name": "InstrumentInfo",
-        "fields": [
-          {"name": "instrumentId", "type": "string"},
-          {"name": "symbol", "type": "string"},
-          {"name": "isin", "type": ["null", "string"], "default": null},
-          {"name": "sedol", "type": ["null", "string"], "default": null},
-          {"name": "cusip", "type": ["null", "string"], "default": null},
-          {"name": "assetClass", "type": "string"},
-          {"name": "currency", "type": "string"},
-          {"name": "exchange", "type": ["null", "string"], "default": null},
-          {"name": "country", "type": ["null", "string"], "default": null}
-        ]
-      }
-    },
-    {
-      "name": "counterparty",
-      "type": {
-        "type": "record",
-        "name": "CounterpartyInfo",
-        "fields": [
-          {"name": "counterpartyId", "type": "string"},
-          {"name": "code", "type": "string"},
-          {"name": "name", "type": "string"},
-          {"name": "lei", "type": ["null", "string"], "default": null},
-          {"name": "bic", "type": ["null", "string"], "default": null}
-        ]
-      }
-    },
-    {
-      "name": "tradeType",
-      "type": "com.tms.common.events.trade.TradeType"
-    },
-    {
-      "name": "side",
-      "type": "com.tms.common.events.trade.Side"
-    },
-    {
-      "name": "quantity",
-      "type": {
-        "type": "bytes",
-        "logicalType": "decimal",
-        "precision": 18,
-        "scale": 8
-      }
-    },
-    {
-      "name": "price",
-      "type": {
-        "type": "bytes",
-        "logicalType": "decimal",
-        "precision": 18,
-        "scale": 8
-      }
-    },
-    {
-      "name": "grossAmount",
-      "type": {
-        "type": "bytes",
-        "logicalType": "decimal",
-        "precision": 18,
-        "scale": 4
-      }
-    },
-    {
-      "name": "fees",
-      "type": {
-        "type": "array",
-        "items": {
-          "type": "record",
-          "name": "Fee",
-          "fields": [
-            {"name": "feeType", "type": "string"},
-            {"name": "amount", "type": {"type": "bytes", "logicalType": "decimal", "precision": 18, "scale": 4}},
-            {"name": "currency", "type": "string"}
-          ]
-        }
-      }
-    },
-    {
-      "name": "netAmount",
-      "type": {
-        "type": "bytes",
-        "logicalType": "decimal",
-        "precision": 18,
-        "scale": 4
-      }
-    },
-    {
-      "name": "currency",
-      "type": "string"
-    },
-    {
-      "name": "tradeDate",
-      "type": {
-        "type": "int",
-        "logicalType": "date"
-      }
-    },
-    {
-      "name": "settlementDate",
-      "type": {
-        "type": "int",
-        "logicalType": "date"
-      }
-    },
-    {
-      "name": "status",
-      "type": "com.tms.common.events.trade.TradeStatus"
-    }
+    {"name": "eventId", "type": "string"},
+    {"name": "eventType", "type": "string"},
+    {"name": "eventTime", "type": "long"},
+    {"name": "correlationId", "type": "string"},
+    {"name": "source", "type": "string"},
+    {"name": "tradeId", "type": "string"},
+    {"name": "externalTradeId", "type": "string"},
+    {"name": "orderId", "type": "string"},
+    {"name": "accountId", "type": "string"},
+    {"name": "accountCode", "type": "string"},
+    {"name": "accountName", "type": "string"},
+    {"name": "accountType", "type": "string"},
+    {"name": "instrumentId", "type": "string"},
+    {"name": "symbol", "type": "string"},
+    {"name": "isin", "type": ["null", "string"], "default": null},
+    {"name": "sedol", "type": ["null", "string"], "default": null},
+    {"name": "cusip", "type": ["null", "string"], "default": null},
+    {"name": "assetClass", "type": "string"},
+    {"name": "exchange", "type": ["null", "string"], "default": null},
+    {"name": "country", "type": ["null", "string"], "default": null},
+    {"name": "counterpartyId", "type": "string"},
+    {"name": "counterpartyCode", "type": "string"},
+    {"name": "counterpartyName", "type": "string"},
+    {"name": "lei", "type": ["null", "string"], "default": null},
+    {"name": "bic", "type": ["null", "string"], "default": null},
+    {"name": "tradeType", "type": "string"},
+    {"name": "side", "type": "string"},
+    {"name": "quantity", "type": "double"},
+    {"name": "price", "type": "double"},
+    {"name": "grossAmount", "type": "double"},
+    {"name": "netAmount", "type": "double"},
+    {"name": "currency", "type": "string"},
+    {"name": "tradeDate", "type": "string"},
+    {"name": "settlementDate", "type": "string"},
+    {"name": "status", "type": "string"}
   ]
 }

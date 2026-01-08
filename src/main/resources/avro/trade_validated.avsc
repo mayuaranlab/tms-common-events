@@ -4,118 +4,28 @@
   "namespace": "com.tms.common.events.trade",
   "doc": "Event published when a trade passes validation",
   "fields": [
-    {
-      "name": "metadata",
-      "type": "com.tms.common.events.EventMetadata"
-    },
-    {
-      "name": "tradeId",
-      "type": "string",
-      "doc": "Internal trade identifier"
-    },
-    {
-      "name": "externalTradeId",
-      "type": "string",
-      "doc": "OMS trade reference"
-    },
-    {
-      "name": "orderId",
-      "type": "string",
-      "doc": "Parent order reference"
-    },
-    {
-      "name": "accountId",
-      "type": "string",
-      "doc": "Internal account ID"
-    },
-    {
-      "name": "accountCode",
-      "type": "string",
-      "doc": "Account code from OMS"
-    },
-    {
-      "name": "instrumentId",
-      "type": ["null", "string"],
-      "default": null,
-      "doc": "Internal instrument ID (may be resolved later)"
-    },
-    {
-      "name": "symbol",
-      "type": "string",
-      "doc": "Instrument symbol"
-    },
-    {
-      "name": "counterpartyId",
-      "type": ["null", "string"],
-      "default": null,
-      "doc": "Internal counterparty ID (may be resolved later)"
-    },
-    {
-      "name": "counterpartyCode",
-      "type": "string",
-      "doc": "Counterparty code from OMS"
-    },
-    {
-      "name": "tradeType",
-      "type": "com.tms.common.events.trade.TradeType"
-    },
-    {
-      "name": "side",
-      "type": "com.tms.common.events.trade.Side"
-    },
-    {
-      "name": "quantity",
-      "type": {
-        "type": "bytes",
-        "logicalType": "decimal",
-        "precision": 18,
-        "scale": 8
-      }
-    },
-    {
-      "name": "price",
-      "type": {
-        "type": "bytes",
-        "logicalType": "decimal",
-        "precision": 18,
-        "scale": 8
-      }
-    },
-    {
-      "name": "grossAmount",
-      "type": {
-        "type": "bytes",
-        "logicalType": "decimal",
-        "precision": 18,
-        "scale": 4
-      }
-    },
-    {
-      "name": "currency",
-      "type": "string",
-      "doc": "ISO 4217 currency code"
-    },
-    {
-      "name": "tradeDate",
-      "type": {
-        "type": "int",
-        "logicalType": "date"
-      }
-    },
-    {
-      "name": "settlementDate",
-      "type": {
-        "type": "int",
-        "logicalType": "date"
-      }
-    },
-    {
-      "name": "status",
-      "type": {
-        "type": "enum",
-        "name": "TradeStatus",
-        "symbols": ["RECEIVED", "VALIDATED", "ENRICHED", "BOOKED", "SETTLED", "CANCELLED", "REJECTED"]
-      }
-    }
+    {"name": "eventId", "type": "string"},
+    {"name": "eventType", "type": "string"},
+    {"name": "eventTime", "type": "long"},
+    {"name": "correlationId", "type": "string"},
+    {"name": "source", "type": "string"},
+    {"name": "tradeId", "type": "string"},
+    {"name": "externalTradeId", "type": "string"},
+    {"name": "orderId", "type": "string"},
+    {"name": "accountId", "type": "string"},
+    {"name": "accountCode", "type": "string"},
+    {"name": "instrumentId", "type": ["null", "string"], "default": null},
+    {"name": "symbol", "type": "string"},
+    {"name": "counterpartyId", "type": ["null", "string"], "default": null},
+    {"name": "counterpartyCode", "type": "string"},
+    {"name": "tradeType", "type": "string"},
+    {"name": "side", "type": "string"},
+    {"name": "quantity", "type": "double"},
+    {"name": "price", "type": "double"},
+    {"name": "grossAmount", "type": "double"},
+    {"name": "currency", "type": "string"},
+    {"name": "tradeDate", "type": "string"},
+    {"name": "settlementDate", "type": "string"},
+    {"name": "status", "type": "string"}
   ]
 }

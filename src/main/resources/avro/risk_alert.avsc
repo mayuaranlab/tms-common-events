@@ -4,105 +4,26 @@
   "namespace": "com.tms.common.events.risk",
   "doc": "Event published when a risk threshold is breached",
   "fields": [
-    {
-      "name": "metadata",
-      "type": "com.tms.common.events.EventMetadata"
-    },
-    {
-      "name": "alertId",
-      "type": "string",
-      "doc": "Unique alert identifier"
-    },
-    {
-      "name": "alertType",
-      "type": {
-        "type": "enum",
-        "name": "AlertType",
-        "symbols": ["LIMIT_BREACH", "LIMIT_WARNING", "CONCENTRATION", "EXPOSURE", "LIQUIDITY"]
-      }
-    },
-    {
-      "name": "severity",
-      "type": {
-        "type": "enum",
-        "name": "Severity",
-        "symbols": ["LOW", "MEDIUM", "HIGH", "CRITICAL"]
-      }
-    },
-    {
-      "name": "accountId",
-      "type": "string"
-    },
-    {
-      "name": "accountCode",
-      "type": "string"
-    },
-    {
-      "name": "instrumentId",
-      "type": ["null", "string"],
-      "default": null
-    },
-    {
-      "name": "symbol",
-      "type": ["null", "string"],
-      "default": null
-    },
-    {
-      "name": "limitName",
-      "type": "string",
-      "doc": "Name of the limit that was breached"
-    },
-    {
-      "name": "limitValue",
-      "type": {
-        "type": "bytes",
-        "logicalType": "decimal",
-        "precision": 18,
-        "scale": 4
-      }
-    },
-    {
-      "name": "currentValue",
-      "type": {
-        "type": "bytes",
-        "logicalType": "decimal",
-        "precision": 18,
-        "scale": 4
-      }
-    },
-    {
-      "name": "breachPercent",
-      "type": "double",
-      "doc": "Percentage over the limit"
-    },
-    {
-      "name": "message",
-      "type": "string",
-      "doc": "Human-readable alert message"
-    },
-    {
-      "name": "triggeringTradeId",
-      "type": ["null", "string"],
-      "default": null,
-      "doc": "Trade that triggered the alert"
-    },
-    {
-      "name": "triggeringPositionId",
-      "type": ["null", "string"],
-      "default": null,
-      "doc": "Position that triggered the alert"
-    },
-    {
-      "name": "alertTime",
-      "type": {
-        "type": "long",
-        "logicalType": "timestamp-millis"
-      }
-    },
-    {
-      "name": "acknowledged",
-      "type": "boolean",
-      "default": false
-    }
+    {"name": "eventId", "type": "string"},
+    {"name": "eventType", "type": "string"},
+    {"name": "eventTime", "type": "long"},
+    {"name": "correlationId", "type": "string"},
+    {"name": "source", "type": "string"},
+    {"name": "alertId", "type": "string"},
+    {"name": "alertType", "type": "string"},
+    {"name": "severity", "type": "string"},
+    {"name": "accountId", "type": "string"},
+    {"name": "accountCode", "type": "string"},
+    {"name": "instrumentId", "type": ["null", "string"], "default": null},
+    {"name": "symbol", "type": ["null", "string"], "default": null},
+    {"name": "limitName", "type": "string"},
+    {"name": "limitValue", "type": "double"},
+    {"name": "currentValue", "type": "double"},
+    {"name": "breachPercent", "type": "double"},
+    {"name": "message", "type": "string"},
+    {"name": "triggeringTradeId", "type": ["null", "string"], "default": null},
+    {"name": "triggeringPositionId", "type": ["null", "string"], "default": null},
+    {"name": "alertTime", "type": "long"},
+    {"name": "acknowledged", "type": "boolean", "default": false}
   ]
 }
